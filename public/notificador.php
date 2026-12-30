@@ -86,7 +86,7 @@ $mensaje .= "Tienes *{$totalTareas}* actividades por entregar:\n";
 foreach ($tareas as $t) {
     $icono = ($t['tipo'] == 'test') ? "🎓" : "📝";
     $dias = $t['dias_restantes'];
-    $plazo = ($dias == 0) ? "*¡VENCE HOY!*" : "vence en $dias días";
+    $plazo = ($dias == 0) ? "*¡VENCE HOY!*" : (($dias == 1) ? "vence en 1 día" : "vence en $dias días");
     $materia = str_replace(['_', '*', '`'], ' ', $t['materia']);
     
     $mensaje .= "\n📘 *{$materia}*\n";

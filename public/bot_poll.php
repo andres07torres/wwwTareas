@@ -80,8 +80,9 @@ function formatearTexto($tareas, $titulo_seccion) {
         $icono = ($tipo == 'test') ? "🎓" : "📝";
         $vence = "";
         if ($dias !== null) {
-            if ($dias < 0) $vence = " (atrasada " . abs($dias) . " días)";
+            if ($dias < 0) $vence = " (atrasada " . abs($dias) . (abs($dias) == 1 ? " día)" : " días)");
             elseif ($dias == 0) $vence = " (¡HOY!)";
+            elseif ($dias == 1) $vence = " (vence en 1 día)";
             else $vence = " (vence en {$dias} días)";
         }
         $res .= "{$icono} *{$titulo}*\n";
